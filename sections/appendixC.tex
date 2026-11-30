@@ -27,3 +27,65 @@ Tables~\ref{tab:sep_EE_PL2}--\ref{tab:sep_EP_PL2} list separable ansätze, a lon
 \input{tables/table_sep_EE_PL2}
 \input{tables/table_sep_PE_PL2}
 \input{tables/table_sep_EP_PL2}
+
+\subsection{\texttt{PySR} models against the data}
+
+Fig.~\ref{fig:pysr_benchmark} compares the \texttt{PySR} models of Table~\ref{tab:pysr_pareto} with the data.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta6.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta7.pdf}\par
+\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta8.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta10.pdf}\par
+\includegraphics[width=\textwidth]{figures/panels/pysr/bench_legend.pdf}
+\caption{\texttt{PySR} models ($C=11,13,15,17$) against the data for $\tAmp_{2B}^{\text{Re}}$ at $\eta=6,7,8,10$ in panels (a)--(d) ($P_L=-2$, $|\vect b|\ge3a$). The exponential-$\eta$ models $C=13$, $15$ and $17$ describe the data better than the power-law model $C=11$ ($\chi^2/\text{dof}=1.59$, $1.36$, $1.24$ against $2.51$, with the parameters not subtracted from the dof). Open and filled symbols are $b_T<0$ and $b_T\ge0$; colour encodes $|b_T|/a$.}
+\label{fig:pysr_benchmark}
+\end{figure*}
+
+\subsection{Separable ansätze in the global fit at four momenta}
+
+Table~\ref{tab:separable} gives the global $\chi^2/\text{dof}$ of the four separable ansätze and of the coupled power law at the four momenta, and their key parameters at $P_L=-2$.
+
+\begin{table}
+\caption{Global $\chi^2/\text{dof}$ of the four separable ansätze and the coupled power law at the four momenta (top), and key parameters at $P_L=-2$ (bottom). The names give the longitudinal factor in $P\cdot b$ (ExpPb: $e^{-c|P\cdot b|}$, GaussianPb: $e^{-c(P\cdot b)^2}$) and the transverse factor in $b$ (Expb: $e^{-d|\vect b|}$, PowerLawb: $(1+d\,b^2)^{-j}$). The model numbers are those of Table~\ref{tab:global_models_PL2}. The coupled power law is fitted with $c>d$ (Sec.~\ref{sec:simultaneous_fit}). The key parameters at the other momenta are in Table~\ref{tab:separable_params_app}.}
+\label{tab:separable}
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{ruledtabular}
+\begin{tabular}{lcccc}
+Ansatz & $P_L\!=\!-1$ & $-2$ & $-3$ & $-4$ \\
+\hline
+ExpPb\_Expb (model 3) & $1.406(92)$ & $0.956(75)$ & $0.622(61)$ & $0.455(53)$ \\
+ExpPb\_PowerLawb (model 8) & $1.286(89)$ & $0.938(75)$ & $0.623(61)$ & $0.447(53)$ \\
+GaussianPb\_Expb (model 1) & $2.389(121)$ & $2.005(111)$ & $0.945(76)$ & $0.453(52)$ \\
+GaussianPb\_PowerLawb (model 2) & $2.316(120)$ & $1.981(111)$ & $0.948(76)$ & $0.448(52)$ \\
+Coupled power law & $1.85(10)$ & $1.197(85)$ & $0.712(66)$ & $0.434(51)$ \\
+\end{tabular}
+\end{ruledtabular}
+\medskip
+
+\scriptsize
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+Ansatz at $P_L=-2$ & $c_{\text{im}}$ & $c_{\text{reA12B}}$ & $a_{\text{im}}$ \\
+\hline
+ExpPb\_Expb (model 3) & $-0.001(14)$ & $0.007(14)$ & $-0.224(23)$ \\
+ExpPb\_PowerLawb (model 8) & $0.006(13)$ & $-0.011(16)$ & $-0.190(35)$ \\
+GaussianPb\_Expb (model 1) & $0.367(51)$ & $0.0021(21)$ & $+0.243(15)$ \\
+GaussianPb\_PowerLawb (model 2) & $0.346(43)$ & $0.0002(19)$ & $+0.249(12)$ \\
+Coupled power law & $0.1346(69)$ & $0.0769(54)$ & $+0.368(12)$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+
+\subsection{Slice fits of $c$ and $d$}
+
+Fig.~\ref{fig:c_d_eta_PL2_rest} shows the slice fits of $d$ for $\tAmp_{2B}^{\text{Re}}$ and of $c$ and $d$ for the other two amplitudes, as described in Sec.~\ref{sec:eta_dependence}.
+
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA2B_d.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA12B_c.pdf}\\[1ex]
+\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA12B_d.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/cd/cd_ImA2B_c.pdf}\\[1ex]
+\includegraphics[width=\panelw]{figures/panels/cd/cd_ImA2B_d.pdf}
+\caption{As Fig.~\ref{fig:c_d_eta_PL2}, in reading order for $d$ of $\tAmp_{2B}^{\text{Re}}$, $c$ and $d$ of $\tAmp_{12B}^{\text{Re}}$, and $c$ and $d$ of $\tAmp_{2B}^{\text{Im}}$.}
+\label{fig:c_d_eta_PL2_rest}
+\end{figure*}
