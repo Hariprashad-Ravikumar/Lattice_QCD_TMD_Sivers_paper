@@ -1,0 +1,51 @@
+\section{Other $\eta$ dependences of $c$}
+\label{app:cp_alternatives}
+
+This appendix gives the fits and the extrapolation for the two variant-A forms that the data do not exclude, $c(1-k_1/\eta)$ (lin) and $c(1-k_1/\sqrt{\eta})$ (sqrt), and the test of a cubic term. All fits use the priors of the final fit (Sec.~\ref{sec:simultaneous_fit}) and the same data cuts. The centres of $k_1$ are $7.28$ for lin and $2.68$ for sqrt, from a least-squares match of $1-k_1/\eta$ and $1-k_1/\sqrt{\eta}$ to the final shape $1-k_1/\eta-k_2/\eta^2$ over $6\le\eta\le10$. The final form was fixed before these fits, and its priors for $k_1$ and $k_2$ were set with the same data, so the comparison favours the final form slightly.
+
+\subsection{Fits at $P_L=-3$ and $-4$}
+
+The global $\chi^2/\text{dof}$ at $P_L=-2,-3,-4$ is $1.378(91)$, $0.747$ and $0.447$ for lin, $1.185(85)$, $0.712$ and $0.436$ for sqrt, and $1.197(85)$, $0.712(66)$ and $0.434(51)$ for the final form. At $P_L=-3$ and $-4$ the three forms are indistinguishable by $\chi^2$.
+% TODO(Hari): errors of the lin and sqrt chi2/dof at P_L=-3,-4 are not copied into this paragraph; take them from simul_cp_notebooks/Fit_Table_CP_{lin,sqrt}_A_nb_PL-{3,4}_bmin3.md
+
+\subsection{Extrapolation to $\hat\zeta\to\infty$}
+
+We extrapolate the parameters of the lin and sqrt fits exactly as for the final form (Sec.~\ref{sec:zeta_extrapolation}), with the fit $p_0+p_1/\hat\zeta^2$ through $P_L=-2,-3,-4$. At $|\vect b_T|=3a$ the three forms give similar integrals but different shapes at large $x$ (Table~\ref{tab:cp_alt_extrap}).
+\begin{table}[!t]
+\caption{Extrapolation to $\hat\zeta\to\infty$ at $|\vect b_T|=3a$ for the final form and the lin and sqrt forms of $c(\eta)$. $\langle k_y\rangle$ stands for $\langle k_y\rangle_{TU}$ at the given $x$; the extrapolated $c$ is that of $\tAmp_{2B}^{\text{Re}}$ and the last row is the $\chi^2/\text{dof}$ of its extrapolation.}
+\label{tab:cp_alt_extrap}
+\small
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & final & lin & sqrt \\
+\hline
+$r$ & $0.383(72)$ & $0.314(72)$ & $0.364(71)$ \\
+Shift over $[-1,1]$ (GeV) & $0.217(38)$ & $0.249(43)$ & $0.221(38)$ \\
+$\langle k_y\rangle(0.1)$ (GeV) & $0.181(36)$ & $0.173(26)$ & $0.160(24)$ \\
+$\langle k_y\rangle(0.3)$ (GeV) & $0.038(11)$ & $0.156(42)$ & $0.155(54)$ \\
+$\langle k_y\rangle(0.7)$ (GeV) & $0.001(1)$ & $0.093(95)$ & $0.115(129)$ \\
+Extrapolated $c$ & $0.027(14)$ & $0.0068(9)$ & $0.0064(14)$ \\
+$\chi^2/\text{dof}$ of $c$ & $1.65$ & $7.6$ & $1.39$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+The extrapolation has three points and one degree of freedom per parameter, so these $\chi^2/\text{dof}$ values have large uncertainties ($1.48$, $3.2$ and $1.36$ for final, lin and sqrt). The larger error bands of lin and sqrt at large $x$ appear because these forms give a nonzero shift there; the relative errors at small $x$ are similar for all three. The data constrain the shift at $x\lesssim0.2$ and do not constrain its large-$x$ tail. Figures~\ref{fig:ext_sivers_sqrtA} and~\ref{fig:ext_sivers_linA} show the extrapolated Sivers shift for the two forms.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/cp_alt/ext_sivers_sqrtA.pdf}
+\caption{Sivers shift (a) $\langle k_y\rangle_{TU}$ and (b) $x\langle k_y\rangle_{TU}$ at $\hat\zeta\to\infty$ and $b^2=9a^2$ for the sqrt form $c(1-k_1/\sqrt{\eta})$, as in Fig.~\ref{fig:extrap_sivers}.}
+\label{fig:ext_sivers_sqrtA}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/cp_alt/ext_sivers_linA.pdf}
+\caption{As Fig.~\ref{fig:ext_sivers_sqrtA} for the lin form $c(1-k_1/\eta)$.}
+\label{fig:ext_sivers_linA}
+\end{figure}
+
+\subsection{Cubic term in $1/\eta$}
+
+We fit $\tAmp_{2B}^{\text{Re}}$ alone at $P_L=-2$ with $c(1-k_1/\eta-k_2/\eta^2-k_3/\eta^3)$. The correlated $\chi^2$ is $237.74$, against $245.09$ for the quadratic form, so one extra parameter lowers it by $7.35$. The parameters are unstable: $c=0.85(44)$, $k_1=20.4$, $k_2=-140$ and $k_3=325$. At $\eta=10$ the coefficient $c\,g(\eta)$ is $0.0345$, against $0.0181$ for the quadratic form, and for $\eta\to\infty$ it is $0.85$ against $0.054$. The transform uses $\eta\to\infty$, which the data at $6\le\eta\le10$ do not constrain for this form. We did not run a global fit with a cubic term.
+% TODO(Hari): the cubic numbers are from the notebook test in the session notes (CP_GLOBAL_FIT_COMPARISON.md, item 5); no saved script reproduces them
