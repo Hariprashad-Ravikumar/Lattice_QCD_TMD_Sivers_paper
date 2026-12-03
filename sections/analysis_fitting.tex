@@ -23,16 +23,16 @@ Standard symbolic regression optimizes metrics like the mean squared error. A ge
 \end{equation}
 where the first term is the reduced chi-squared and the second term penalizes the model amplitude at large $b_L$. We use $\epsilon=0.1$ and evaluate the penalty at five points with $b_L\gg1$ ($\eta\in\{6,8,10\}$, $b_L$ up to $80a$).
 
-Symbolic regression outputs a Pareto front of candidate models, a ranked list of equations that trade off simplicity, measured by the expression tree complexity $C$, against accuracy, measured by the loss. Table~\ref{tab:pysr_pareto} lists the Pareto front for $\tAmp_{2B}^{\text{Re}}$. At the lowest complexities the search isolates the $\eta$ dependence, $e^{-f\eta}$ with $f\approx0.76$. From complexity $C=7$ it adds Lorentzian denominators $(1+b_L^2+b_T^2)^{-j}$, and no Gaussian profile appears anywhere on the front. The first models with a power-law $\eta$ dependence ($C=9$ and $11$) are overtaken at $C=13$ by an exponential in $\eta$, whose loss is lower by more than a third. The $C=13$ and $C=15$ models,
-\begin{align}
-\tAmp_{2B}^{\text{Re}}&=\frac{9.715}{(1+b_L^2/6.19+b_T^2/5.73)^{2}}\,e^{-0.570\eta}\,,\\
-\tAmp_{2B}^{\text{Re}}&=\frac{4.596}{(1+b_L^2/21.2+b_T^2/20.4)^{3.23}}\,e^{-0.570\eta}\,,
-\end{align}
-give the best balance between accuracy and simplicity. The length scales of $b_L$ and $b_T$, the square roots of the denominators above, differ by at most $4\%$, so these models are close to functions of $b^2$ alone. The loss, which is close to the $\chi^2/\text{dof}$, reaches $1.38$ at $C=15$ and falls only slowly beyond it ($1.26$ at $C=17$). At $C=19$ and above the search adds extra terms in $b_L$ alone, and the loss drops below $1$ at $C\ge21$ (not listed). The power-law tail is absolutely integrable for $j>1/2$, and the factorized form $e^{-f\eta}g(b^2)$ lets the common $\eta$ factor cancel in the Sivers shift. Fig.~\ref{fig:pysr_benchmark} in Appendix~\ref{app:fit_exploration} compares the models with the data. The straight-line diagnostic of Fig.~\ref{fig:pysr_gauss} shows the preference for a power-law tail over a Gaussian fall-off: the data curve upward at large $b^2$ rather than following the straight line expected for a Gaussian, and a Lorentzian with the same $\eta$ factor lowers the $\chi^2$ by $\Delta\chi^2\approx138$ for one extra parameter.
+\begin{figure*}[!t]
+\centering
+\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta6.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta7.pdf}\par
+\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta8.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta10.pdf}\par
+\includegraphics[width=\textwidth]{figures/panels/pysr/bench_legend.pdf}
+\caption{\texttt{PySR} models ($C=11,13,15,17$) against the data for $\tAmp_{2B}^{\text{Re}}$ at $\eta=6,7,8,10$ in panels (a)--(d) ($P_L=-2$, $|\vect b|\ge3a$). The exponential-$\eta$ models $C=13$, $15$ and $17$ describe the data better than the power-law model $C=11$ ($\chi^2/\text{dof}=1.59$, $1.36$, $1.24$ against $2.51$, with the parameters not subtracted from the dof). Open and filled symbols are $b_T<0$ and $b_T\ge0$; colour encodes $|b_T|/a$.}
+\label{fig:pysr_benchmark}
+\end{figure*}
 
-The \texttt{PySR} search also has a structural limitation. Every model on the front from $C=7$ to $C=17$ depends on $b_L$ and $b_T$ only through nearly equal scales, so these expressions are almost independent of $P\cdot b$ once mapped to the Lorentz-invariant variables, and they cannot describe the $P\cdot b$ dependence that the Fourier transform to $x$ requires. \texttt{PySR} therefore guides the $b^2$ and $\eta$ dependence but does not give the final model. Symbolic regression scales poorly with the number of inputs, and a recent \texttt{PySR} extraction of the unpolarized TMD from Drell--Yan data likewise needed a factorized ansatz to keep the search tractable~\cite{Granger:2026symb}. The $P\cdot b$ dependence is therefore determined by the fits of the following subsections.
-
-\begin{table*}
+\begin{table*}[!t]
 \caption{Pareto front of the analytic models found by \texttt{PySR} for $\tAmp_{2B}^{\text{Re}}(\eta,b_L,b_T)$, ordered by complexity $C$. The loss is the custom loss of Eq.~\eqref{eq:pysr_loss}. The $C=13$ and $C=15$ models are the best balance between accuracy and simplicity.}
 \label{tab:pysr_pareto}
 \small
@@ -54,13 +54,18 @@ $C$ & Loss & Expression $\tAmp_{2B}^{\text{Re}}(\eta,b_L,b_T)$ \\
 \end{ruledtabular}
 \end{table*}
 
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\panelw]{figures/panels/pysr/gauss_eta6.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/gauss_eta7.pdf}\par
-\includegraphics[width=\panelw]{figures/panels/pysr/gauss_eta8.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/gauss_eta10.pdf}
-\caption{(a)--(d) Straight-line test at $\eta=6,7,8,10$ for a Gaussian profile at $P_L=-2$. The data (black) curve upward away from the best Gaussian fit (red dashed, $c=0.076$, $\chi^2/\text{dof}=2.03$) and follow the Lorentzian $(1+0.041\,b^2)^{-3.48}$ (blue, $\chi^2/\text{dof}=1.42$). Both fits share the factor $e^{-f\eta}$ and are fitted to all $\eta$ at once.}
-\label{fig:pysr_gauss}
-\end{figure*}
+Symbolic regression outputs a Pareto front of candidate models, a ranked list of equations that trade off simplicity, measured by the expression tree complexity $C$, against accuracy, measured by the loss. Table~\ref{tab:pysr_pareto} lists the Pareto front for $\tAmp_{2B}^{\text{Re}}$. At the lowest complexities the search isolates the $\eta$ dependence, $e^{-f\eta}$ with $f\approx0.76$. From complexity $C=7$ it adds Lorentzian denominators $(1+b_L^2+b_T^2)^{-j}$, and no Gaussian profile appears anywhere on the front. The first models with a power-law $\eta$ dependence ($C=9$ and $11$) are overtaken at $C=13$ by an exponential in $\eta$, whose loss is lower by more than a third. The $C=13$ and $C=15$ models,
+\begin{align}
+\tAmp_{2B}^{\text{Re}}&=\frac{9.715}{(1+b_L^2/6.19+b_T^2/5.73)^{2}}\,e^{-0.570\eta}\,,\\
+\tAmp_{2B}^{\text{Re}}&=\frac{4.596}{(1+b_L^2/21.2+b_T^2/20.4)^{3.23}}\,e^{-0.570\eta}\,,
+\end{align}
+give the best balance between accuracy and simplicity. The length scales of $b_L$ and $b_T$, the square roots of the denominators above, differ by at most $4\%$, so these models are close to functions of $b^2$ alone. The loss, which is close to the $\chi^2/\text{dof}$, reaches $1.38$ at $C=15$ and falls only slowly beyond it ($1.26$ at $C=17$). At $C=19$ and above the search adds extra terms in $b_L$ alone, and the loss drops below $1$ at $C\ge21$ (not listed). The power-law tail is absolutely integrable for $j>1/2$, and the factorized form $e^{-f\eta}g(b^2)$ lets the common $\eta$ factor cancel in the Sivers shift. Fig.~\ref{fig:pysr_benchmark} compares the models with the data at four values of $\eta$. The straight-line test of a Gaussian profile (Fig.~\ref{fig:pysr_gauss} in Appendix~\ref{app:fit_exploration}) also favours a power-law tail: the data curve upward at large $b^2$, where a Gaussian would give a straight line, and a Lorentzian with the same $\eta$ factor lowers the $\chi^2$ by $\Delta\chi^2\approx138$ for one extra parameter.
+
+The \texttt{PySR} search also has a structural limitation. Every model on the front from $C=7$ to $C=17$ depends on $b_L$ and $b_T$ only through nearly equal scales, so these expressions are almost independent of $P\cdot b$ once mapped to the Lorentz-invariant variables, and they cannot describe the $P\cdot b$ dependence that the Fourier transform to $x$ requires. \texttt{PySR} therefore guides the $b^2$ and $\eta$ dependence but does not give the final model. Symbolic regression scales poorly with the number of inputs, and a recent \texttt{PySR} extraction of the unpolarized TMD from Drell--Yan data likewise needed a factorized ansatz to keep the search tractable~\cite{Granger:2026symb}. The $P\cdot b$ dependence is therefore determined by the fits of the following subsections.
+
+
+
+
 
 \subsection{Lorentzian power law and its Fourier transform}
 \label{sec:power_law}
