@@ -1,23 +1,20 @@
-\begin{table*}[!t]
-\caption{Comparison of the simultaneous fits at $P_L=-2$ whose transforms are shown in Figs.~\ref{fig:ft_xdep_P2}--\ref{fig:ft_xdep_P2_siv}: the separable models (11) and (12) of Table~\ref{tab:global_models_PL2} and the coupled power laws (14)--(19) of Table~\ref{tab:cp_forms}. For the coupled power laws, variant A has the $\eta$ dependence $g(\eta)$ of Eq.~\eqref{eq:g_forms} in all three amplitudes, variant B in $\tAmp_{2B}^{\text{Re}}$ only. $r=\int_{-1}^{0}dx\,\tilde f_1^{(0)}\big/\int_{0}^{1}dx\,\tilde f_1^{(0)}$ is the ratio of the integrals of the unpolarized TMD over $x<0$ and $x>0$, and $r_{0.2}$ is the same ratio with both integrals restricted to $|x|\ge0.2$. The antiquark fraction is $\int_{-1}^{-0.2}\tilde f_1^{(0)}\big/\int_{-1}^{1}\tilde f_1^{(0)}$. $\langle k_y\rangle_{TU}$ is the Sivers shift integrated over $x$, $\mN\int dx\,\tilde f_{1T}^{\perp(1)}\big/\int dx\,\tilde f_1^{(0)}$, and $\Delta\langle k_y\rangle=\langle k_y\rangle_{TU}(x=0.9)-\langle k_y\rangle_{TU}(x=0.3)$. All transforms are at $b^2=9a^2$ and $\eta\to\infty$. Errors are Jackknife errors; none is given for $r_{0.2}$. The separable models (11) and (12) have $\eta$-dependent $c$ in all three amplitudes.}
+\begin{table}[!htbp]
+\caption{Comparison of the simultaneous fits at $P_L=-2$ whose transforms are shown in Figs.~\ref{fig:ft_xdep_P2}--\ref{fig:ft_xdep_P2_siv}: the separable models (11) and (12) of Table~\ref{tab:global_models_PL2} and the coupled power laws (14)--(19) of Table~\ref{tab:cp_forms}. Variant A has the $\eta$ dependence $g(\eta)$ of Eq.~\eqref{eq:g_forms} in all three amplitudes, variant B in $\tAmp_{2B}^{\text{Re}}$ only. $r=\int_{-1}^{0}dx\,\tilde f_1^{(0)}\big/\int_{0}^{1}dx\,\tilde f_1^{(0)}$ is the ratio of the integrals of the unpolarized TMD over $x<0$ and $x>0$, at $b^2=9a^2$ and $\eta\to\infty$. Errors are Jackknife errors.}
 \label{tab:fit_compare}
 \small
 \begin{ruledtabular}
-\begin{tabular}{cclcccccc}
-\# & Variant & $g(\eta)$ & $\chi^2/\text{dof}$ & $r$ & $r_{0.2}$ & Antiquark fraction & $\langle k_y\rangle_{TU}$ (GeV) & $\Delta\langle k_y\rangle$ (GeV) \\
+\begin{tabular}{clllcc}
+\# & Variant & $g(\eta)$ & & $\chi^2/\text{dof}$ & $r$ \\
 \hline
-(11) & --- & lin, separable & $0.882(73)$ & $0.443(93)$ & --- & --- & $0.265(18)$ & --- \\
-(12) & --- & sqrt, separable & $0.879(73)$ & $0.645(67)$ & --- & --- & $0.264(18)$ & --- \\
-\colrule
-(14) & A & lin & $1.256(85)$ & $0.571(14)$ & $0.595$ & $0.138(2)$ & $0.246(15)$ & $-0.039(11)$ \\
-(15) & A & sqrt & $1.057(79)$ & $0.597(41)$ & $0.569$ & $0.132(4)$ & $0.230(13)$ & $-0.045(23)$ \\
-(16) & A & quad & $1.078(80)$ & $0.703(59)$ & $0.660$ & $0.187(18)$ & $0.226(13)$ & $-0.119(18)$ \\
-(17) & B & lin & $1.378(91)$ & $0.301(19)$ & $0.436$ & $0.110(3)$ & $0.271(16)$ & $-0.062(14)$ \\
-(18) & B & sqrt & $1.185(85)$ & $0.332(18)$ & $0.465$ & $0.113(4)$ & $0.242(14)$ & $-0.058(13)$ \\
-(19) & B & quad (final) & $1.197(85)$ & $0.335(18)$ & $0.553$ & $0.156(19)$ & $0.234(14)$ & $-0.101(14)$ \\
+(11) & A & lin & separable & $0.882(73)$ & $0.443(93)$ \\
+(12) & A & sqrt & separable & $0.879(73)$ & $0.645(67)$ \\
+(14) & A & lin & coupled & $1.256(85)$ & $0.571(14)$ \\
+(15) & A & sqrt & coupled & $1.057(79)$ & $0.597(41)$ \\
+(16) & A & quad & coupled & $1.078(80)$ & $0.703(59)$ \\
+(17) & B & lin & coupled & $1.378(91)$ & $0.301(19)$ \\
+(18) & B & sqrt & coupled & $1.185(85)$ & $0.332(18)$ \\
+(19) & B & quad (final) & coupled & $1.197(85)$ & $0.335(18)$ \\
 \end{tabular}
 \end{ruledtabular}
-\end{table*}
-% Sources: chi2/dof, r and <k_y> from the Dec 4 deck (comparison and Sivers-shift slides; python_fits/paper_figs/paper_fig_eight_models.py for (11),(12)).
-% r_0.2, antiquark fraction, Delta<k_y> for (14)-(19) from the former Table cp_forms (python_fits/paper_fits_simul_cp.py, paper_cp_halves.py, paper_cp_halves_chosen_PL.py).
-% TODO(Hari): r_0.2, antiquark fraction and Delta<k_y> for the separable models (11),(12) were not computed.
+\end{table}
+% Source: Dec 4 deck, 07_fitting.tex, slide "Comparison of the simultaneous fits (P_L=-2)".
