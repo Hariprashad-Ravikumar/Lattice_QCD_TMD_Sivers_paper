@@ -17,10 +17,14 @@ Hermitian conjugation requires the real amplitudes to be even in $P\cdot b$ (Eq.
 \tAmp_{iB}^{\text{Re}}=\gamma\exp\!\big[-\alpha b_L^2-\beta b_T^2\big]=\gamma\exp\!\Big[-\frac{\alpha-\beta}{P_L^2}(P\cdot b)^2-\beta b^2\Big]\,.
 \label{eq:gauss_ansatz}
 \end{equation}
-The Fourier transform to $x$ integrates over $P\cdot b$ at fixed $b^2$, so a decay on the measured spatial grid alone is not enough. The integral $\int d(P\cdot b)\,e^{ix(P\cdot b)}\tAmp_{iB}^{\text{Re}}$ exists only if $\alpha-\beta>0$; for $\alpha<\beta$ the mapped Gaussian grows at large $|P\cdot b|$. A correlated fit (\texttt{lsqfit}~\cite{Lepage:2001ym}, full Jackknife covariance) of Eq.~\eqref{eq:gauss_ansatz} to $\tAmp_{2B}^{\text{Re}}$ at $P_L=-2$ and $\eta=8$, to all $66$ points including the short-distance ones, gives the opposite sign, $(\alpha-\beta)/P_L^2=-0.1185(12)$, that is $\alpha-\beta=-0.474(5)$, with $\chi^2/\text{dof}=93.9(2.4)$. The data do not fall off in $P\cdot b$ at fixed $b^2$: at $b^2=5a^2$ the amplitude rises with $|P\cdot b|$, and at $b^2=20a^2$ and $45a^2$ it is flat within errors ($P_L=-2$, $\eta=9$). A Gaussian in $b_L$ and $b_T$ can follow this only with $\alpha<\beta$. The Gaussian therefore describes the data poorly and has no Fourier transform.
+To obtain the $x$ dependence, we Fourier transform the amplitude over $P\cdot b$,
+\begin{equation}
+\int d(P\cdot b)\,e^{ix(P\cdot b)}\,\tAmp_{iB}^{\text{Re}}(P\cdot b,b^2)\,,
+\end{equation}
+which converges only if $\alpha-\beta>0$. A correlated fit (\texttt{lsqfit}~\cite{Lepage:2001ym}, full Jackknife covariance) of Eq.~\eqref{eq:gauss_ansatz} to $\tAmp_{2B}^{\text{Re}}$ at $P_L=-2$ and $\eta=8$, to all $66$ points including the short-distance ones, gives $\alpha-\beta=-0.474(5)$ with $\chi^2/\text{dof}=93.9(2.4)$. The Gaussian therefore describes the data poorly and has no Fourier transform.
 
 \paragraph{Data selection.}
-The rise at $b^2=5a^2$ is a short-distance effect. Separations $|\vect b|\sim a$ or $2a$ are dominated by perturbative effects, including short-distance divergences that require additional renormalization, and by discretization artifacts. We target the medium-range nonperturbative TMD physics and keep only the data with $|\vect b|=\sqrt{b_L^2+b_T^2}\ge3a$. We also fix the range of staple extents. The generalized Sivers shift for SIDIS and DY corresponds to $\eta\to\infty$, and the first-moment ($x$-integrated) calculation of Ref.~\cite{Musch:2011er} shows that the Sivers shift ratio reaches a plateau for $|\eta v|=7a\ldots12a$. We include $6\le\eta\le10$ and fit the full retained grid,
+Separations $|\vect b|\sim a$ or $2a$ are dominated by perturbative effects, including short-distance divergences that require additional renormalization, and by discretization artifacts. We target the medium-range nonperturbative TMD physics and keep only the data with $|\vect b|=\sqrt{b_L^2+b_T^2}\ge3a$. We also fix the range of staple extents. The generalized Sivers shift for SIDIS and DY corresponds to $\eta\to\infty$, and the first-moment ($x$-integrated) calculation of Ref.~\cite{Musch:2011er} shows that the Sivers shift ratio reaches a plateau for $|\eta v|=7a\ldots12a$. We include $6\le\eta\le10$ and fit the full retained grid,
 \begin{equation}
 \tAmp_{iB}=F_i(P\cdot b,\,b^2,\,\eta)\,,\qquad |\vect b|\ge3a\,,\qquad 6\le\eta\le10\,,
 \label{eq:global_fit_form}
@@ -82,7 +86,7 @@ We next fit Gaussian ansätze to all $\eta$ at once with the cuts of Eq.~\eqref{
 
 \input{tables/table_gauss_family_PL2}
 
-These ansätze fail for two reasons. First, the Fourier transform needs $c>0$. With $c$ and $d$ constant, $c=-0.00169(68)$, so the amplitude grows with $|P\cdot b|$ (this fit differs from the fit at $\eta=8$ above, so its $c$ differs from $-0.1185$). With an $\eta$-dependent $d$, $c$ is never more than $2.2$ times its error above zero (the largest ratio is for $0.088(40)$). With a constant $d$ and an $\eta$-dependent $c$, $c$ is positive, $0.0170(33)$ for $c(1-k_{c1}/\eta)$, but $\chi^2/\text{dof}$ is $1.74$ to $1.75$. Second, the fits are poor: $\chi^2/\text{dof}$ ranges from $1.56$ to $1.91$, against $1.10$ to $1.24$ for the power laws with a constant $d$ discussed in Sec.~\ref{sec:final_model} (Table~\ref{tab:powerlaw_family_PL2}).
+These ansätze fail for two reasons. First, the Fourier transform needs $c>0$. With $c$ and $d$ constant, $c=-0.00169(68)$, so the amplitude grows with $|P\cdot b|$ (this fit differs from the fit at $\eta=8$ above, so its $c$ differs from $(\alpha-\beta)/P_L^2$ of that fit). With an $\eta$-dependent $d$, $c$ is never more than $2.2$ times its error above zero (the largest ratio is for $0.088(40)$). With a constant $d$ and an $\eta$-dependent $c$, $c$ is positive, $0.0170(33)$ for $c(1-k_{c1}/\eta)$, but $\chi^2/\text{dof}$ is $1.74$ to $1.75$. Second, the fits are poor: $\chi^2/\text{dof}$ ranges from $1.56$ to $1.91$, against $1.10$ to $1.24$ for the power laws with a constant $d$ discussed in Sec.~\ref{sec:final_model} (Table~\ref{tab:powerlaw_family_PL2}).
 
 \paragraph{Separable ansätze.}
 \label{sec:separable}
