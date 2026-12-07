@@ -1,0 +1,16 @@
+\begin{table}[!t]
+\caption{Configuration of the \texttt{PySR} search for $\tAmp_{2B}^{\text{Re}}(\eta,b_L,b_T)$ at $P_L=-2$.}
+\label{tab:pysr_config}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{p{0.30\columnwidth}p{0.62\columnwidth}}
+Target, inputs & $\tAmp_{2B}^{\text{Re}}$ at $P_L=-2$; $(\eta,b_L,b_T)$ with $|\vect b|\ge3a$, $6\le\eta\le10$ \\
+Binary operators & $+$, $-$, $\times$, $/$, $\operatorname{pow}(x,y)=x^y$, $\operatorname{lor}(x,y)=(1+x^2+y^2)^{-2}$, $\operatorname{expr}(x,y)=\exp(-\sqrt{x^2+y^2})$ \\
+Unary operators & $x^2$, $\exp(x)$, $\operatorname{decay}(x)=e^{-x}$ \\
+Search size & 30 populations, 100 iterations, maximum tree complexity 28, ten random seeds (0--9) \\
+Operator limits & $\operatorname{pow}$: $(-1,1)$; $\operatorname{lor}$, $\operatorname{expr}$: $(10,10)$; $\operatorname{decay}$: 10 \\
+Nesting & no $\exp$ or $\operatorname{decay}$ inside $\exp$ or $\operatorname{decay}$ \\
+Loss & Eq.~\eqref{eq:pysr_loss}, $\epsilon=0.1$, uncorrelated $\chi^2$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}

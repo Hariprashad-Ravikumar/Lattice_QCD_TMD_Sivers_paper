@@ -1,8 +1,38 @@
-\section{Simultaneous fits at $P_L=-1,-3,-4$}
+\section{Final fit: parameters and priors}
 \label{app:fit_results}
 
+The final model is model (19) of Table~\ref{tab:cp_forms},
+\begin{align}
+\tAmp_{2B}^{\text{Re}}&=\frac{a\,e^{-f\eta}}{\big[1+c\,(1-\tfrac{k_1}{\eta}-\tfrac{k_2}{\eta^2})\,(P\cdot b)^2+d\,b^2\big]^{j}}\,,\label{eq:model_ReA2B}\\
+\tAmp_{2B}^{\text{Im}}&=\frac{a''\,b_L\,e^{-f\eta}}{\big[1+c''(P\cdot b)^2+d''b^2\big]^{j''}}\,,\label{eq:model_ImA2B}\\
+\tAmp_{12B}^{\text{Re}}&=\frac{-a'\,e^{-f\eta}}{\big[1+c'(P\cdot b)^2+d'b^2\big]^{j'}}\,,\label{eq:model_ReA12B}
+\end{align}
+with $P\cdot b=P_Lb_L$ and $b^2=b_L^2+b_T^2$. Written in $b_L$ and $b_T$, the denominator of each amplitude is $1+(P_L^2c+d)\,b_L^2+d\,b_T^2$. In the fit, the longitudinal part $P_L^2c$ of the coefficient of $b_L^2$ is kept above $d$: for each amplitude $P_L^2c=d+e^{\ell}$, with a Gaussian prior on $\ell$ of width $2$ (centres $-2.95$, $-2.30$ and $-4.0$ for $\tAmp_{2B}^{\text{Re}}$, $\tAmp_{2B}^{\text{Im}}$ and $\tAmp_{12B}^{\text{Re}}$), so that $P_L^2c>d$ and $c>0$ by construction. The other parameters have Gaussian priors of width $0.05$ with the centres $f=0.5$, $k_1=12.27$ and $k_2=-36.2$, and $a=4.01$, $d=0.094$, $j=2.06$ for $\tAmp_{2B}^{\text{Re}}$, $a=0.26$, $d=0.2$, $j=1$ for $\tAmp_{2B}^{\text{Im}}$ and $a=0.6$, $d=0.02$, $j=2$ for $\tAmp_{12B}^{\text{Re}}$. The fit moves $k_1$ and $k_2$ by less than one prior width from their centres (Table~\ref{tab:fit_params_P2}), so these two values are set mainly by the priors and not measured by the data. For $\tAmp_{2B}^{\text{Im}}$ and $\tAmp_{12B}^{\text{Re}}$ the fit puts $P_L^2c$ close to the boundary $P_L^2c=d$ of the allowed region: at $P_L=-2$, $P_L^2c-d=0.0042(5)$ and $0.0027(5)$, and at $P_L=-3$ and $-4$ it is $0.016$ and $0.068$ for $\tAmp_{2B}^{\text{Im}}$ and $0.006$ and $0.014$ for $\tAmp_{12B}^{\text{Re}}$ (Table~\ref{tab:fit_params}). The error of $c$ is then close to the error of $d/P_L^2$, and $c$ is not an independent measurement of the longitudinal width. An earlier fit at $P_L=-2$ with $c$ free (Gaussian priors of width $0.05$ on $P_L^2c$) gave $\chi^2/\text{dof}=1.145(81)$, against $1.197(85)$ with the constraint, and $c=0.0110(53)$ for $\tAmp_{2B}^{\text{Im}}$ and $0.001(3)$ for $\tAmp_{12B}^{\text{Re}}$, with $d=0.187(9)$ and $0.0847(53)$. % TODO(Hari): the constraint is documented only in code comments (SimultaneousFit_A12bA2B notebook, cell 4) and its reason is not written anywhere; the free-c numbers are notebook output (cell 3) with no saved h5 (converted here from the b_L^2 coefficient by 1/P_L^2); state the reason for the constraint and, if wanted, save the free-c fit
+
+Table~\ref{tab:fit_params_P2} gives the parameters at $P_L=-2$ and Table~\ref{tab:fit_params} those at $P_L=-1$, $-3$ and $-4$. Figs.~\ref{fig:ft_xdep_P1} and~\ref{fig:ft_xdep_P1_siv} show the $x$ dependence at $b^2=9a^2$ of the transforms at these three momenta.
+
+\begin{table}[!t]
+\caption{Parameters of the final simultaneous fit, Eqs.~\eqref{eq:model_ReA2B}--\eqref{eq:model_ReA12B}, at $P_L=-2$ ($|\vect b|\ge3a$, $6\le\eta\le10$, common $f$). Global $\chi^2/\text{dof}=1.197(85)$. The parameters of $\tAmp_{2B}^{\text{Im}}$ are $a'',c'',d'',j''$ and those of $\tAmp_{12B}^{\text{Re}}$ are $a',c',d',j'$. $c$ is the coefficient of $(P\cdot b)^2$.}
+\label{tab:fit_params_P2}
+\small
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $\tAmp_{2B}^{\text{Re}}$ & $\tAmp_{2B}^{\text{Im}}$ & $\tAmp_{12B}^{\text{Re}}$ \\
+\hline
+$a$ & $3.9833(80)$ & $0.368(12)$ & $0.632(19)$ \\
+$c$ & $0.0415(88)$ & $0.0337(17)$ & $0.0192(14)$ \\
+$d$ & $0.1020(46)$ & $0.1305(67)$ & $0.0741(52)$ \\
+$k_1$ & $12.305(14)$ & --- & --- \\
+$k_2$ & $-36.1919(27)$ & --- & --- \\
+$j$ & $2.061(20)$ & $1.141(20)$ & $2.0141(69)$ \\
+$f$ & \multicolumn{3}{c}{$0.5357(66)$ (common)} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+% c row: b_L^2 coefficients 0.166(35), 0.1346(69), 0.0769(54) divided by P_L^2=4 (Im and Re A12B values as in the Dec 4 deck).
+
 \begin{table*}[!t]
-\caption{Parameters and global correlated $\chi^2/\text{dof}$ of the simultaneous fits at $P_L=-1,-3,-4$ ($|\vect b|\ge3a$, $6\le\eta\le10$, common $f$). The parameters of $\tAmp_{2B}^{\text{Re}}$ are $a,c,d,k_1,k_2,j$, those of $\tAmp_{2B}^{\text{Im}}$ are $a'',c'',d'',j''$ and those of $\tAmp_{12B}^{\text{Re}}$ are $a',c',d',j'$ in Eqs.~\eqref{eq:model_ReA2B}--\eqref{eq:model_ReA12B}. As at $P_L=-2$, the fits constrain $c>d$ (Sec.~\ref{sec:simultaneous_fit}). The fit at $P_L=-2$ is given in Table~\ref{tab:fit_params_P2}.}
+\caption{Parameters and global correlated $\chi^2/\text{dof}$ of the simultaneous fits at $P_L=-1,-3,-4$ ($|\vect b|\ge3a$, $6\le\eta\le10$, common $f$). The parameters of $\tAmp_{2B}^{\text{Re}}$ are $a,c,d,k_1,k_2,j$, those of $\tAmp_{2B}^{\text{Im}}$ are $a'',c'',d'',j''$ and those of $\tAmp_{12B}^{\text{Re}}$ are $a',c',d',j'$ in Eqs.~\eqref{eq:model_ReA2B}--\eqref{eq:model_ReA12B}. As at $P_L=-2$, the fits constrain $P_L^2c>d$, and $c$ is the coefficient of $(P\cdot b)^2$. The fit at $P_L=-2$ is given in Table~\ref{tab:fit_params_P2}.}
 \label{tab:fit_params}
 \footnotesize
 \setlength{\tabcolsep}{1.5pt}
@@ -11,19 +41,19 @@
  & $P_L=-1$ & $P_L=-3$ & $P_L=-4$ \\
 \hline
 $a$ & $3.863(11)$ & $4.0061(31)$ & $4.0086(15)$ \\
-$c$ & $0.336(40)$ & $0.45(12)$ & $0.27(21)$ \\
+$c$ & $0.336(40)$ & $0.050(13)$ & $0.017(13)$ \\
 $d$ & $0.1630(74)$ & $0.136(11)$ & $0.122(13)$ \\
 $k_1$ & $12.288(23)$ & $12.284(11)$ & $12.2751(58)$ \\
 $k_2$ & $-36.1965(45)$ & $-36.1973(19)$ & $-36.19925(89)$ \\
 $j$ & $1.627(25)$ & $2.085(10)$ & $2.0654(56)$ \\
 \hline
 $a''$ & $0.267(13)$ & $0.328(11)$ & $0.269(13)$ \\
-$c''$ & $0.2253(69)$ & $0.163(15)$ & $0.264(47)$ \\
+$c''$ & $0.2253(69)$ & $0.0181(17)$ & $0.0165(29)$ \\
 $d''$ & $0.2205(66)$ & $0.147(13)$ & $0.196(14)$ \\
 $j''$ & $1.108(21)$ & $1.057(15)$ & $1.0084(79)$ \\
 \hline
 $a'$ & $0.658(22)$ & $0.569(13)$ & $0.5824(55)$ \\
-$c'$ & $0.0773(46)$ & $0.100(17)$ & $0.116(19)$ \\
+$c'$ & $0.0773(46)$ & $0.0111(19)$ & $0.0073(12)$ \\
 $d'$ & $0.0747(43)$ & $0.094(16)$ & $0.102(18)$ \\
 $j'$ & $2.0054(90)$ & $1.9969(49)$ & $2.0059(34)$ \\
 \hline
@@ -33,6 +63,7 @@ $\chi^2/\text{dof}$ & $1.85(10)$ & $0.712(66)$ & $0.434(51)$ \\
 \end{tabular}
 \end{ruledtabular}
 \end{table*}
+% c rows at P_L=-3,-4: b_L^2 coefficients divided by P_L^2 (9, 16); P_L=-1 unchanged.
 
 \input{tables/table_separable_params_app}
 

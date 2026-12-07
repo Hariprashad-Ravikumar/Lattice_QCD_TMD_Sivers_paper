@@ -1,33 +1,10 @@
-\section{Fit exploration}
+\section{Separable ans\"atze at four momenta}
 \label{app:fit_exploration}
-The fits below support the choice of the coupled Lorentzian power law (Sec.~\ref{sec:power_law}) and of the $\eta$ dependence (Sec.~\ref{sec:eta_dependence}). All fits are for $P_L=-2$, $|\vect b|\ge3a$ and $6\le\eta\le10$.
 
+Table~\ref{tab:separable} gives the global $\chi^2/\text{dof}$ of four separable ansätze of Table~\ref{tab:global_models_PL2} and of the final coupled power law, model (19), at the four momenta, and the coefficients $c$ of $\tAmp_{2B}^{\text{Im}}$ and $\tAmp_{12B}^{\text{Re}}$ at $P_L=-2$. All fits use $|\vect b|\ge3a$ and $6\le\eta\le10$.
 
-\subsection{Exponential decay in $|\vect b|$}
-
-Fig.~\ref{fig:exp_straight} is the straight-line test for an exponential decay $\tAmp_{2B}^{\text{Re}}\propto e^{-c|\vect b|}$ in $|\vect b|=\sqrt{b^2}$. We fit $Ae^{-c|\vect b|}e^{-f\eta}$ with the loss of Eq.~\eqref{eq:pysr_loss}, which gives $c=0.685$ and $\mathcal L=1.42$ for three parameters, and $\mathcal L=1.31$ when a constant offset is added. For comparison, the \texttt{PySR} models of Table~\ref{tab:pysr_pareto} have $\mathcal L=1.61$ at $C=13$, $1.38$ at $C=15$ (five parameters) and $1.26$ at $C=17$. Over $3\le|\vect b|/a\le8.2$ the exponential in $|\vect b|$ therefore describes the data about as well as the power-law models, with fewer parameters. The library of Table~\ref{tab:pysr_pareto} has no single operator for this form. With such an operator added, \texttt{PySR} finds it in some of ten seeds; one returns $c=0.686$ and $\mathcal L=1.42$ (Eq.~\eqref{eq:pysr_expb}). The separable ansätze of Sec.~\ref{sec:separable} apply it to all three amplitudes.
-
-\begin{figure*}[!p]
-\centering
-\includegraphics[width=\panelw]{figures/panels/pysr/exp_eta6.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/exp_eta7.pdf}\par
-\includegraphics[width=\panelw]{figures/panels/pysr/exp_eta8.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/exp_eta9.pdf}\par
-\includegraphics[width=\panelw]{figures/panels/pysr/exp_eta10.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/exp_legend.pdf}
-\caption{Panels (a)--(e): $\eta=6,7,8,9,10$. Straight-line test for an exponential decay in $|\vect b|=\sqrt{b^2}$ at $P_L=-2$. A profile $\tAmp_{2B}^{\text{Re}}\propto e^{-c|\vect b|}$ is a straight line on a logarithmic ordinate. The best fit (red dashed, $c=0.685$, $\mathcal L=1.42$) and the $C=15$ \texttt{PySR} model (blue, $\mathcal L=1.38$) both follow the data over $3\le|\vect b|/a\le8.2$.}
-\label{fig:exp_straight}
-\end{figure*}
-
-\subsection{Power-law fits with $\eta$-dependent widths}
-
-Table~\ref{tab:powerlaw_family_PL2} lists, for each power-law form, the fit parameters and the correlated $\chi^2/\text{dof}$. The Gaussian ansätze of Table~\ref{tab:gauss_family_PL2} (Sec.~\ref{sec:gaussian_ansatz}) reach $\chi^2/\text{dof}=1.56$ at best, against $1.10$ to $1.24$ for the power-law forms. The power-law forms with an $\eta$-dependent $c$ ($c(1-k_1/\eta)$, $c(1-k_1/\eta-k_2/\eta^2)$ and the wider forms) all give $\chi^2/\text{dof}\approx1.12$, so the data do not single out one $c(\eta)$, and the choice rests on the criteria of Sec.~\ref{sec:simultaneous_fit}.
-
-\input{tables/table_powerlaw_family_PL2}
-
-\subsection{Separable ansätze in the global fit at four momenta}
-
-Table~\ref{tab:separable} gives the global $\chi^2/\text{dof}$ of the four separable ansätze and of the coupled power law at the four momenta, and their key parameters at $P_L=-2$.
-
-\begin{table}
-\caption{Global $\chi^2/\text{dof}$ of the four separable ansätze and the coupled power law at the four momenta (top), and key parameters at $P_L=-2$ (bottom). The names give the longitudinal factor in $P\cdot b$ (ExpPb: $e^{-c|P\cdot b|}$, GaussianPb: $e^{-c(P\cdot b)^2}$) and the transverse factor in $b$ (Expb: $e^{-d|\vect b|}$, PowerLawb: $(1+d\,b^2)^{-j}$). The model numbers are those of Table~\ref{tab:global_models_PL2}. The coupled power law is fitted with $c>d$ (Sec.~\ref{sec:simultaneous_fit}). The key parameters at the other momenta are in Table~\ref{tab:separable_params_app}.}
+\begin{table*}[!t]
+\caption{Global $\chi^2/\text{dof}$ of the four separable ansätze and the coupled power law at the four momenta (top), and the coefficients $c$ at $P_L=-2$ (bottom). The names give the longitudinal factor in $P\cdot b$ (ExpPb: $e^{-c|P\cdot b|}$, GaussianPb: $e^{-c(P\cdot b)^2}$) and the transverse factor in $b$ (Expb: $e^{-d|\vect b|}$, PowerLawb: $(1+d\,b^2)^{-j}$). The model numbers are those of Table~\ref{tab:global_models_PL2}. The coupled power law is fitted with $P_L^2c>d$ (Appendix~\ref{app:fit_results}), and its $c$ multiplies $(P\cdot b)^2$. The coefficients at the other momenta are in Table~\ref{tab:separable_params_app}.}
 \label{tab:separable}
 \scriptsize
 \setlength{\tabcolsep}{2pt}
@@ -37,8 +14,8 @@ Ansatz & $P_L\!=\!-1$ & $-2$ & $-3$ & $-4$ \\
 \hline
 ExpPb\_Expb (model 3) & $1.406(92)$ & $0.956(75)$ & $0.622(61)$ & $0.455(53)$ \\
 ExpPb\_PowerLawb (model 8) & $1.286(89)$ & $0.938(75)$ & $0.623(61)$ & $0.447(53)$ \\
-GaussianPb\_Expb (model 1) & $2.389(121)$ & $2.005(111)$ & $0.945(76)$ & $0.453(52)$ \\
-GaussianPb\_PowerLawb (model 2) & $2.316(120)$ & $1.981(111)$ & $0.948(76)$ & $0.448(52)$ \\
+GaussianPb\_Expb (model 1) & $2.389(121)$ & $0.968(76)$ & $0.945(76)$ & $0.453(52)$ \\
+GaussianPb\_PowerLawb (model 2) & $2.316(120)$ & $0.950(76)$ & $0.948(76)$ & $0.448(52)$ \\
 Coupled power law & $1.85(10)$ & $1.197(85)$ & $0.712(66)$ & $0.434(51)$ \\
 \end{tabular}
 \end{ruledtabular}
@@ -51,33 +28,12 @@ Ansatz at $P_L=-2$ & $c_{\text{im}}$ & $c_{\text{reA12B}}$ \\
 \hline
 ExpPb\_Expb (model 3) & $-0.001(14)$ & $0.007(14)$ \\
 ExpPb\_PowerLawb (model 8) & $0.006(13)$ & $-0.011(16)$ \\
-GaussianPb\_Expb (model 1) & $0.367(51)$ & $0.0021(21)$ \\
-GaussianPb\_PowerLawb (model 2) & $0.346(43)$ & $0.0002(19)$ \\
-Coupled power law & $0.1346(69)$ & $0.0769(54)$ \\
+GaussianPb\_Expb (model 1) & $2.7(74)\times10^{-4}$ & $0.0021(21)$ \\
+GaussianPb\_PowerLawb (model 2) & $0.00107(68)$ & $0.0001(20)$ \\
+Coupled power law & $0.0337(17)$ & $0.0192(14)$ \\
 \end{tabular}
 \end{ruledtabular}
-\end{table}
-
-\subsection{Slice fits of $c$ and $d$}
-
-Fig.~\ref{fig:c_d_eta_PL2_rest} shows the slice fits of $d$ for $\tAmp_{2B}^{\text{Re}}$ and of $c$ and $d$ for the other two amplitudes, as described in Sec.~\ref{sec:eta_dependence}.
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA2B_d.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA12B_c.pdf}\\[1ex]
-\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA12B_d.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/cd/cd_ImA2B_c.pdf}\\[1ex]
-\includegraphics[width=\panelw]{figures/panels/cd/cd_ImA2B_d.pdf}
-\caption{As Fig.~\ref{fig:c_d_eta_PL2}, in reading order for $d$ of $\tAmp_{2B}^{\text{Re}}$, $c$ and $d$ of $\tAmp_{12B}^{\text{Re}}$, and $c$ and $d$ of $\tAmp_{2B}^{\text{Im}}$.}
-\label{fig:c_d_eta_PL2_rest}
-\end{figure*}
-
-\subsection{Fourier transforms of models 11 and 12}
-
-Fig.~\ref{fig:ft_models_11_12} shows the Fourier transforms of models 11 and 12 of Table~\ref{tab:global_models_PL2} on top of the coupled power law.
-
-\begin{figure*}[!t]
-\centering
-\includegraphics[width=0.95\textwidth]{figures/panels/xdep/ft_coupled_vs_models11_12.pdf}
-\caption{$x$ dependence at $b^2=9a^2$ of the Fourier transforms at $P_L=-2$ for the coupled power law (black) and for models 11 (blue) and 12 (orange) of Table~\ref{tab:global_models_PL2}, evaluated at $\eta\to\infty$. Panels: $\tAmp^{[x]\text{Re}}_{2B}$ (a), $\tAmp^{[x]\text{Im}}_{2B}$ (b), $\tilde f_1^{(0)}$ (c), $\tilde f_{1T}^{\perp(1)}$ (d), $\langle k_y\rangle_{TU}$ (e) and $x\langle k_y\rangle_{TU}$ (f). Bands are Jackknife uncertainties.}
-\label{fig:ft_models_11_12}
-\end{figure*}
+\end{table*}
+% Models 1,2 at P_L=-2: refit from the true minimum (python_fits/paper_fits_refit_minima.py; values of the Dec 4 deck).
+% TODO(Hari): the GaussianPb fits at P_L=-1,-3,-4 were not refit and may also be false minima.
+% Coupled power law c at P_L=-2: b_L^2 coefficients 0.1346(69), 0.0769(54) divided by P_L^2=4.

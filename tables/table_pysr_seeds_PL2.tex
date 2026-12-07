@@ -1,0 +1,33 @@
+\begin{table*}[!t]
+\caption{\texttt{PySR} results for $\tAmp_{2B}^{\text{Re}}$ at $P_L=-2$ (uncorrelated fits, loss of Eq.~\eqref{eq:pysr_loss}). Top: selected models of the Pareto front of seed 1, ordered by complexity $C$, with the falloff in $|\vect b|$; $|\vect b|^2=b^2$ and $P\cdot b$ are in units of $a$. Bottom: for each of the ten seeds, the lowest loss with $C\le17$ among models with an exponential and among models with a power-law falloff in $|\vect b|$ ($C$ in parentheses). Bold: loss below 2. $^\dagger$Composite expression, with the operator nested in a more complicated form. ---: no such model found.}
+\label{tab:pysr_seeds}
+\footnotesize
+\begin{ruledtabular}
+\begin{tabular}{rrll}
+$C$ & Loss & Expression (seed 1) & Falloff in $|\vect b|$ \\
+\hline
+1 & 72.06 & $0.00328$ & --- \\
+3 & 48.89 & $(0.4693)^\eta\approx e^{-0.757\eta}$ & --- \\
+4 & 48.03 & $\exp(-\eta^{0.851})$ & --- \\
+5 & 35.69 & $\exp\big(-0.654\sqrt{(P\cdot b)^2/4+\eta^2}\big)$ & --- \\
+7 & 11.16 & $(10.56-\eta)\,(1+|\vect b|^2)^{-2}$ & power law \\
+9 & 5.90 & $8253\,\eta^{-4}\,(1+|\vect b|^2)^{-2}$ & power law \\
+10 & 4.04 & $67.3\,e^{-0.682\eta}\,(1+|\vect b|^2)^{-1.36}$ & power law \\
+11 & 3.53 & $6893\,\eta^{-4}\,\big(1+b^2-(P\cdot b)^2/19.2\big)^{-2}$ & power law \\
+12 & 1.89 & $12.4\,e^{-0.624\eta}\,e^{-0.624|\vect b|}$ & exponential \\
+14 & 1.50 & $25.0\,e^{-0.569\eta}\,\big[(1+|\vect b|^2)^{-1.19}-0.0057\big]$ & power law \\
+16 & 1.42 & $29.4\,e^{-0.569\eta}\,\big[\big(1+b^2/0.93-(P\cdot b)^2/56.6\big)^{-1.25}-0.0041\big]$ & power law \\
+\end{tabular}
+\end{ruledtabular}
+\medskip
+{\setlength{\tabcolsep}{3pt}
+\begin{ruledtabular}
+\begin{tabular}{lccccccccccc}
+Seed & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & Loss $<2$ \\
+\hline
+Exponential & 30.27 (7) & \textbf{1.89} (12) & \textbf{1.37} (17)$^\dagger$ & \textbf{1.37} (16) & --- & 5.12 (10) & \textbf{1.28} (16) & --- & \textbf{1.22} (17) & \textbf{1.30} (16) & 6 seeds \\
+Power law & \textbf{1.46} (15)$^\dagger$ & \textbf{1.42} (16) & 27.08 (8) & 3.68 (11) & \textbf{1.50} (16) & \textbf{1.55} (16) & --- & \textbf{1.99} (17) & 27.08 (8) & 28.04 (7) & 5 seeds \\
+\end{tabular}
+\end{ruledtabular}}
+\end{table*}
+% Source: Dec 4 deck 07_fitting.tex (seed-1 front and ten-seed table); PySR/outputs_A2B_real_PL2_expr. TODO(Hari): confirm the run directory of the expr search.
