@@ -31,12 +31,12 @@ Separations $|\vect b|\sim a$ or $2a$ are governed by different physics, perturb
 \end{equation}
 rather than fitting the trend at each fixed $b^2$. The global fit also controls the staple limit $\eta|\vect v|\to\pm\infty$ at fixed $\hat\zeta$; the limit $\hat\zeta\to\infty$ is taken in Sec.~\ref{sec:extrapolation}.
 
-\begin{figure*}[!t]
+\begin{figure}[!htbp]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/panels/short_distance_PL2.pdf}
-\caption{$\tAmp_{2B}^{\text{Re}}$ at $P_L=-2$ and $\eta|\vect v|/a=9$ as a function of $(P\cdot b)\hat L/(2\pi)$ at fixed $b^2$, for $|\vect b|<3a$ (left) and $|\vect b|\ge3a$ (right). Points with the same $b^2$ are connected. The ordinate is logarithmic. At $b^2=5a^2$ the amplitude rises with $|P\cdot b|$; at $b^2=20a^2$ and $45a^2$ it is flat within uncertainties.}
+\includegraphics[width=\columnwidth]{figures/panels/short_distance_PL2.pdf}
+\caption{$\tAmp_{2B}^{\text{Re}}$ at $P_L=-2$ and $\eta|\vect v|/a=9$ as a function of $(P\cdot b)\hat L/(2\pi)$ at fixed $b^2$, for $|\vect b|<3a$ (top) and $|\vect b|\ge3a$ (bottom). Points with the same $b^2$ are connected. The ordinate is logarithmic. At $b^2=5a^2$ the amplitude rises with $|P\cdot b|$; at $b^2=20a^2$ and $45a^2$ it is flat within uncertainties.}
 \label{fig:short_distance}
-\end{figure*}
+\end{figure}
 
 \paragraph{Fit procedure.}
 In the global fit we explore a common function of $\eta$ in the three amplitudes. Because this factor does not depend on the integration variable $P\cdot b$, it cancels between the numerator and the denominator of the Sivers shift ratio, Eq.~\eqref{eq:sivers_shift_xdep}, and sharing it also reduces the number of free parameters. The amplitudes are extracted from the same gauge field configurations at nearby coordinates $(b_L,b_T,\eta)$, so their statistical fluctuations are correlated, and an uncorrelated $\chi^2$ would weight the points incorrectly. We minimize the correlated $\chi^2$ with the full Jackknife covariance matrix~\cite{Boram2011Covariance}, which includes the correlations between different $(b_L,b_T,\eta)$ points and between the three amplitudes, using \texttt{lsqfit}~\cite{Lepage:2001ym}. All global $\chi^2/\text{dof}$ values in this paper are the \texttt{lsqfit} values: $\chi^2$ includes the prior terms, and the degrees of freedom equal the number of data rows, because every parameter has a prior. The fits of $\tAmp_{2B}^{\text{Re}}$ alone count the degrees of freedom in the same way.
@@ -54,8 +54,6 @@ The operator library decides which functional forms are cheap to find. Besides t
 \end{equation}
 where the first term is the uncorrelated reduced $\chi^2$ and the second evaluates each candidate at five points beyond the measured grid, $(\eta,b_L/a,b_T/a)=(10,50,1)$, $(10,80,1)$, $(10,10,1)$, $(8,20,1)$ and $(6,30,2)$, up to $b_L=80a$. Candidates whose evaluation fails are penalized or rejected. The penalty rejects only gross growth: it does not test the decay in $P\cdot b$ at fixed $b^2$, and it does not prove that the Fourier integral converges.
 
-\input{tables/table_pysr_seeds_PL2}
-
 Table~\ref{tab:pysr_seeds} (top) lists selected models of the Pareto front of seed 1, ordered by the complexity $C$ of the expression tree. At the lowest complexities the search isolates the $\eta$ dependence. From $C=7$ it adds a power law in $|\vect b|$. The same front contains an exponential in $|\vect b|$ at $C=12$,
 \begin{equation}
 \tAmp_{2B}^{\text{Re}}\approx12.4\,e^{-0.624\eta}\,e^{-0.624|\vect b|/a}\,,
@@ -63,7 +61,9 @@ Table~\ref{tab:pysr_seeds} (top) lists selected models of the Pareto front of se
 \end{equation}
 with loss $1.89$, and a power law at $C=14$, $25.0\,e^{-0.569\eta}\big[(1+|\vect b|^2/a^2)^{-1.19}-0.0057\big]$, with loss $1.50$. These two models balance accuracy and simplicity. No Gaussian profile appears on the front. Table~\ref{tab:pysr_seeds} (bottom) gives, for each of the ten seeds, the lowest loss with $C\le17$ among the exponential and among the power-law models. Six seeds find an exponential and five a power law with a loss below $2$, and which family has the lower loss depends on the seed. The data do not distinguish the two. Several seeds find a common factor $e^{-f\eta}$, and direct fits prefer it to a power of $\eta$. Fig.~\ref{fig:pysr_benchmark} compares four models of seed 1 with the data at four values of $\eta$.
 
-\begin{figure*}[!t]
+\input{tables/table_pysr_seeds_PL2}
+
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/pysr/bench_eta6.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta7.pdf}\par
 \includegraphics[width=\panelw]{figures/panels/pysr/bench_eta8.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/bench_eta10.pdf}\par
@@ -76,7 +76,7 @@ The \texttt{PySR} models have a structural limitation. The $C=12$ and $C=14$ mod
 
 An exponential fall-off is also physically motivated. For Euclidean quark bilinears with a straight Wilson line, the correlator at large separation is a sum of exponential decays with power-law corrections, and the mass gap is set by the binding energy of a heavy-light meson~\cite{Ji:2026asym}. That derivation does not cover staple-shaped links with $b_T\neq0$, so we test the exponential directly. A fit of $A\,e^{-c|\vect b|}e^{-f\eta}$ with the loss of Eq.~\eqref{eq:pysr_loss} gives $c=0.685$ and $\mathcal L=1.42$ (Fig.~\ref{fig:exp_straight}), against $1.89$ for the $C=12$ model of seed 1, $1.22$ to $1.37$ for the best exponentials of the other seeds, and $1.50$ for the $C=14$ power law. The direct exponential fit is therefore about as good as the power law.
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/pysr/exp_eta6.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/exp_eta7.pdf}\par
 \includegraphics[width=\panelw]{figures/panels/pysr/exp_eta8.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/pysr/exp_eta9.pdf}\par
@@ -93,7 +93,7 @@ We next fit Gaussian ansätze to all $\eta$ at once with the cuts of Eq.~\eqref{
 
 \input{tables/table_gauss_family_PL2}
 
-These ansätze fail for two reasons. First, the Fourier transform needs $c>0$. With $c$ and $d$ constant, $c=-0.00169(68)$, so the amplitude grows with $|P\cdot b|$ (this fit differs from the fit at $\eta=8$ above, so its $c$ differs from $(\alpha-\beta)/P_L^2$ of that fit). With an $\eta$-dependent $d$, $c$ is never more than $2.2$ times its error above zero (the largest ratio is for $0.088(40)$). With a constant $d$ and an $\eta$-dependent $c$, $c$ is positive, $0.0170(33)$ for $c(1-k_{c1}/\eta)$, but $\chi^2/\text{dof}$ is $1.74$ to $1.75$. Second, the fits are poor: $\chi^2/\text{dof}$ ranges from $1.56$ to $1.91$, against $1.10$ to $1.24$ for the power laws with a constant $d$ discussed in Sec.~\ref{sec:final_model} (Table~\ref{tab:powerlaw_family_PL2}).
+These ansätze fail for two reasons. First, the Fourier transform needs $c>0$. With $c$ and $d$ constant, $c=-0.00169(68)$, so the amplitude grows with $|P\cdot b|$ (this fit differs from the fit at $\eta=8$ above, so its $c$ differs from $(\alpha-\beta)/P_L^2$ of that fit). With an $\eta$-dependent $d$, $c$ is never more than $2.2$ times its error above zero (the largest ratio is for $0.088(40)$). With a constant $d$ and an $\eta$-dependent $c$, $c$ is positive, $0.0170(33)$ for $c(1-k_{c1}/\eta)$, but $\chi^2/\text{dof}$ is $1.74$ to $1.75$. Second, the fits are poor: $\chi^2/\text{dof}$ ranges from $1.56$ to $1.91$, against $1.10$ to $1.24$ for the power laws with a constant $d$ discussed in Sec.~\ref{sec:final_model}.
 
 \paragraph{Separable ansätze.}
 \label{sec:separable}
@@ -146,9 +146,9 @@ with $b_L=(P\cdot b)/P_L$ in the odd amplitude. For $\tAmp_{2B}^{\text{Re}}$ wit
 The coupled denominator keeps the amplitude analytic at $P\cdot b=0$ and absolutely integrable over $P\cdot b$ for $j>1/2$, so the Fourier transform to $x$ exists when $c>0$. The coefficient $c$ sets the width of the amplitude in $P\cdot b$ and hence the width of its transform in $x$.
 
 \paragraph{Slice fits.}
-To isolate the $\eta$ dependence of $c$ and $d$, we fix $a$, $f$ and $j$ to the values of a fit of each amplitude alone over all $\eta$ and fit the $\eta$ slices one at a time. We then fit a straight line $y_0+s\,(\eta-8)$ to each parameter with the full covariance across $\eta$ (Fig.~\ref{fig:c_d_eta_PL2}). For $\tAmp_{2B}^{\text{Re}}$ we use the fit with $c(1-k_1/\eta-k_2/\eta^2)$ ($a=2.47$, $f=0.484$, $j=2.52$), which the other $\eta$-dependent forms of Table~\ref{tab:powerlaw_family_PL2}, discussed below, share closely. For $\tAmp_{12B}^{\text{Re}}$ and $\tAmp_{2B}^{\text{Im}}$ we use the fits with constant $c$ ($a=0.77$, $f=0.50$, $j=2.41$ and $a=0.44$, $f=0.60$, $j=2.37$). For $\tAmp_{2B}^{\text{Re}}$, $c$ rises with $\eta$, with slope $0.00136(49)$ ($2.8\sigma$) and $\chi^2/\text{dof}=0.29$. The slope of $d$ is $5.8(89)\times10^{-4}$, consistent with zero, but the line does not describe the five points ($\chi^2/\text{dof}=4.3$). For $\tAmp_{12B}^{\text{Re}}$ the slopes of $c$ and $d$ are $0.0024(22)$ and $0.0004(29)$, and for $\tAmp_{2B}^{\text{Im}}$ they are $0.0002(10)$ and $-0.0006(29)$. All four are within $1.2\sigma$ of zero, with $\chi^2/\text{dof}<1$ for every line. The data for these two amplitudes are noisier, so an $\eta$ dependence is neither resolved nor excluded.
+To isolate the $\eta$ dependence of $c$ and $d$, we fix $a$, $f$ and $j$ to the values of a fit of each amplitude alone over all $\eta$ and fit the $\eta$ slices one at a time. We then fit a straight line $y_0+s\,(\eta-8)$ to each parameter with the full covariance across $\eta$ (Fig.~\ref{fig:c_d_eta_PL2}). For $\tAmp_{2B}^{\text{Re}}$ we use the fit with $c(1-k_1/\eta-k_2/\eta^2)$ ($a=2.47$, $f=0.484$, $j=2.52$), which the other $\eta$-dependent forms, discussed below, share closely. For $\tAmp_{12B}^{\text{Re}}$ and $\tAmp_{2B}^{\text{Im}}$ we use the fits with constant $c$ ($a=0.77$, $f=0.50$, $j=2.41$ and $a=0.44$, $f=0.60$, $j=2.37$). For $\tAmp_{2B}^{\text{Re}}$, $c$ rises with $\eta$, with slope $0.00136(49)$ ($2.8\sigma$) and $\chi^2/\text{dof}=0.29$. The slope of $d$ is $5.8(89)\times10^{-4}$, consistent with zero, but the line does not describe the five points ($\chi^2/\text{dof}=4.3$). For $\tAmp_{12B}^{\text{Re}}$ the slopes of $c$ and $d$ are $0.0024(22)$ and $0.0004(29)$, and for $\tAmp_{2B}^{\text{Im}}$ they are $0.0002(10)$ and $-0.0006(29)$. All four are within $1.2\sigma$ of zero, with $\chi^2/\text{dof}<1$ for every line. The data for these two amplitudes are noisier, so an $\eta$ dependence is neither resolved nor excluded.
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/cd/cd_ReA2B_c.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA2B_d.pdf}\par
 \includegraphics[width=\panelw]{figures/panels/cd/cd_ReA12B_c.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/cd/cd_ReA12B_d.pdf}\par
@@ -181,19 +181,19 @@ A constant $c$, model (13), gives $\chi^2/\text{dof}=2.26(12)$, much worse than 
 \paragraph{$x$ dependence of the candidate models.}
 Figs.~\ref{fig:ft_xdep_P2}--\ref{fig:ft_xdep_P2_siv} show the Fourier transforms at $b^2=9a^2$ and $\eta\to\infty$ for the six $\eta$-dependent coupled power laws (14)--(19) and for the two separable models (11) and (12), each compared with model (19). Variant A, models (14)--(16), gives $r=0.57$ to $0.70$, and variant B, models (17)--(19), gives $r=0.30$ to $0.34$ (Table~\ref{tab:fit_compare}). The difference comes from $|x|\lesssim0.2$: with both integrals restricted to $|x|\ge0.2$, the ratio is $0.55$ for model (19) and $0.57$ to $0.66$ for variant A. For the separable models (11) and (12), $\tilde f_{1T}^{\perp(1)}$ has large errors near $x=0$ (Fig.~\ref{fig:ft_xdep_P2_tmd}), as their $c$ of $\tAmp_{12B}^{\text{Re}}$ is consistent with zero. For model (19) the transform gives $\tilde f_{1T}^{\perp(1)}$ and $\langle k_y\rangle_{TU}$ with a signal-to-noise ratio of at least $5.8$ for $0.05\le x\le0.6$; at $x=0.2$ they are $0.468(26)$ and $0.161(10)$~GeV. The shift integrated over $x$ is $0.234(14)$~GeV. $\langle k_y\rangle_{TU}$ falls from $0.174(15)$~GeV at $x=0.1$ to $0.039(14)$~GeV at $x=0.9$, a drop of $0.101(14)$~GeV between $x=0.3$ and $0.9$, and every coupled form shows this fall, with drops from $0.039$ to $0.119$~GeV, so the check of a shift that does not grow at large $x$ does not separate them.
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\textwidth]{figures/panels/xdep/eight_ReIm.pdf}
 \caption{$x$ dependence of the Fourier transforms $\tAmp^{[x]\text{Re}}_{2B}$ (left) and $\tAmp^{[x]\text{Im}}_{2B}$ (right) at $P_L=-2$, $b^2=9a^2$ and $\eta\to\infty$. Top: the coupled power laws (14)--(16) (variant A) and (17)--(19) (variant B) of Table~\ref{tab:cp_forms}. Bottom: the separable models (11) and (12) of Table~\ref{tab:global_models_PL2} with model (19). Black: the final model (19). The rows have different vertical scales. Bands are Jackknife uncertainties (statistical).}
 \label{fig:ft_xdep_P2}
 \end{figure*}
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\textwidth]{figures/panels/xdep/eight_f1_f1T.pdf}
 \caption{As Fig.~\ref{fig:ft_xdep_P2}, for $\tilde f_1^{(0)}=2\tAmp^{[x]}_{2B}$ (left) and $\tilde f_{1T}^{\perp(1)}=-2\tAmp^{[x]\text{Re}}_{12B}$ (right). Both are unrenormalized; the soft factor cancels only in ratios.}
 \label{fig:ft_xdep_P2_tmd}
 \end{figure*}
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\textwidth]{figures/panels/xdep/eight_sivers.pdf}
 \caption{As Fig.~\ref{fig:ft_xdep_P2}, for the Sivers shift $\langle k_y\rangle_{TU}$ (left) and $x\langle k_y\rangle_{TU}$ (right). The shift integrated over $x$ is given for each model in Table~\ref{tab:fit_compare}.}

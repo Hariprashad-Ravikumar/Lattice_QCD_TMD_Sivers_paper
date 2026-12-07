@@ -3,7 +3,7 @@
 
 The simulated momenta $P_L=-1,\ldots,-4$ correspond to the finite Collins-Soper parameters $\hat\zeta=0.090772$, $0.294367$, $0.539684$ and $0.785756$. A quantitative comparison with phenomenological and experimental TMD studies that employ QCD factorization requires much larger Collins-Soper parameters, $\hat\zeta\gg1$. The limit $\hat\zeta\to\infty$ corresponds to a light-like staple direction $v$. For the Sivers shift, where the soft factors in the TMD definitions~\cite{Ji:2004wu,Aybat:2011zv,CollinsBook2011} cancel, large values of $\hat\zeta$ are accessed through large nucleon momenta. This limit is not accessible on the lattice in practice, so we extrapolate results for a limited range of $\hat\zeta$. From the perturbative prediction for the $\zeta$ dependence~\cite{Aybat:2011zv} we expect the ratios of TMDs to become independent of $\hat\zeta$ as $\hat\zeta\to\infty$. At fixed $|\vect b_T|=3a\approx0.34$~fm, we evaluate the reconstructed amplitudes, the TMD combinations $\tilde f_1^{(0)}=2\tAmp_{2B}^{[x]}$ and $\tilde f_{1T}^{\perp(1)}=-2\tAmp_{12B}^{[x]\text{Re}}$, and the Sivers shift as functions of $x$ at each simulated momentum. Plotted against $1/\hat\zeta$, all of them vary systematically with the momentum (Figs.~\ref{fig:zetahat_slices_amps} and~\ref{fig:zetahat_slices}).
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/zeta/zeta_ReA2B.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/zeta/zeta_ImA2B.pdf}\par
 \includegraphics[width=\panelw]{figures/panels/zeta/zeta_f1.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/zeta/zeta_f1T.pdf}
@@ -11,7 +11,7 @@ The simulated momenta $P_L=-1,\ldots,-4$ correspond to the finite Collins-Soper 
 \label{fig:zetahat_slices_amps}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/zeta/zeta_ky.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/zeta/zeta_xky.pdf}
 \caption{Sivers shift (a) $\langle k_y\rangle_{TU}$ and (b) $x\langle k_y\rangle_{TU}$ at $|\vect b_T|=3a\approx0.34$~fm for the four simulated momenta, against $x$ and $1/\hat\zeta$ ($x\ge0$). The four slices are drawn at equal spacing and labeled by their $1/\hat\zeta$.}
@@ -29,6 +29,60 @@ p(\hat\zeta)=p_0+\frac{p_1}{\hat\zeta}\quad\text{and}\quad p(\hat\zeta)=p_0+\fra
 using correlated Jackknife fits to the three momenta. The two forms give $\chi^2/\text{dof}$ of the same order, with a mean over the twelve parameters of $1.36$ for $1/\hat\zeta$ and $2.04$ for $1/\hat\zeta^2$, and the quadratic form is lower for six of them. The largest difference is for the coefficient of $b_L$ in $\tAmp_{2B}^{\text{Im}}$, with $3.1$ against $12.1$, and its intercept is $-0.0586(35)$ for $1/\hat\zeta^2$ and $-0.0023$ for $1/\hat\zeta$, so the choice of form changes this intercept by far more than its Jackknife error. We use the quadratic form for all parameters (Appendix~\ref{app:param_extrap}, Figs.~\ref{fig:param_extrap} and~\ref{fig:param_extrap_j}). The extrapolated value of each parameter is its fitted intercept $p_0$. With only three momenta and two parameters per fit, this extrapolation has one degree of freedom, and its systematic uncertainty is not captured by the Jackknife errors.
 % TODO(Hari): state why the quadratic form is adopted; the lower-chi2 argument does not hold (python_fits/logs/zeta_ansatz_compare.log)
 
+\begin{table}[!htbp]
+\caption{Parameters of the final simultaneous fit, Eqs.~\eqref{eq:model_ReA2B}--\eqref{eq:model_ReA12B}, at $P_L=-2$ ($|\vect b|\ge3a$, $6\le\eta\le10$, common $f$). Global $\chi^2/\text{dof}=1.197(85)$. The parameters of $\tAmp_{2B}^{\text{Im}}$ are $a'',c'',d'',j''$ and those of $\tAmp_{12B}^{\text{Re}}$ are $a',c',d',j'$. $c$ is the coefficient of $(P\cdot b)^2$.}
+\label{tab:fit_params_P2}
+\small
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $\tAmp_{2B}^{\text{Re}}$ & $\tAmp_{2B}^{\text{Im}}$ & $\tAmp_{12B}^{\text{Re}}$ \\
+\hline
+$a$ & $3.9833(80)$ & $0.368(12)$ & $0.632(19)$ \\
+$c$ & $0.0415(88)$ & $0.0337(17)$ & $0.0192(14)$ \\
+$d$ & $0.1020(46)$ & $0.1305(67)$ & $0.0741(52)$ \\
+$k_1$ & $12.305(14)$ & --- & --- \\
+$k_2$ & $-36.1919(27)$ & --- & --- \\
+$j$ & $2.061(20)$ & $1.141(20)$ & $2.0141(69)$ \\
+$f$ & \multicolumn{3}{c}{$0.5357(66)$ (common)} \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+% c row: b_L^2 coefficients 0.166(35), 0.1346(69), 0.0769(54) divided by P_L^2=4 (Im and Re A12B values as in the Dec 4 deck).
+
+\begin{table}[!htbp]
+\caption{Parameters and global correlated $\chi^2/\text{dof}$ of the simultaneous fits at $P_L=-1,-3,-4$ ($|\vect b|\ge3a$, $6\le\eta\le10$, common $f$). The parameters of $\tAmp_{2B}^{\text{Re}}$ are $a,c,d,k_1,k_2,j$, those of $\tAmp_{2B}^{\text{Im}}$ are $a'',c'',d'',j''$ and those of $\tAmp_{12B}^{\text{Re}}$ are $a',c',d',j'$ in Eqs.~\eqref{eq:model_ReA2B}--\eqref{eq:model_ReA12B}. As at $P_L=-2$, the fits constrain $P_L^2c>d$, and $c$ is the coefficient of $(P\cdot b)^2$. The fit at $P_L=-2$ is given in Table~\ref{tab:fit_params_P2}.}
+\label{tab:fit_params}
+\footnotesize
+\setlength{\tabcolsep}{1.5pt}
+\begin{ruledtabular}
+\begin{tabular}{lccc}
+ & $P_L=-1$ & $P_L=-3$ & $P_L=-4$ \\
+\hline
+$a$ & $3.863(11)$ & $4.0061(31)$ & $4.0086(15)$ \\
+$c$ & $0.336(40)$ & $0.050(13)$ & $0.017(13)$ \\
+$d$ & $0.1630(74)$ & $0.136(11)$ & $0.122(13)$ \\
+$k_1$ & $12.288(23)$ & $12.284(11)$ & $12.2751(58)$ \\
+$k_2$ & $-36.1965(45)$ & $-36.1973(19)$ & $-36.19925(89)$ \\
+$j$ & $1.627(25)$ & $2.085(10)$ & $2.0654(56)$ \\
+\hline
+$a''$ & $0.267(13)$ & $0.328(11)$ & $0.269(13)$ \\
+$c''$ & $0.2253(69)$ & $0.0181(17)$ & $0.0165(29)$ \\
+$d''$ & $0.2205(66)$ & $0.147(13)$ & $0.196(14)$ \\
+$j''$ & $1.108(21)$ & $1.057(15)$ & $1.0084(79)$ \\
+\hline
+$a'$ & $0.658(22)$ & $0.569(13)$ & $0.5824(55)$ \\
+$c'$ & $0.0773(46)$ & $0.0111(19)$ & $0.0073(12)$ \\
+$d'$ & $0.0747(43)$ & $0.094(16)$ & $0.102(18)$ \\
+$j'$ & $2.0054(90)$ & $1.9969(49)$ & $2.0059(34)$ \\
+\hline
+$f$ & $0.4702(46)$ & $0.540(15)$ & $0.577(19)$ \\
+\hline
+$\chi^2/\text{dof}$ & $1.85(10)$ & $0.712(66)$ & $0.434(51)$ \\
+\end{tabular}
+\end{ruledtabular}
+\end{table}
+% c rows at P_L=-3,-4: b_L^2 coefficients divided by P_L^2 (9, 16); P_L=-1 unchanged.
+
 \subsection{Extrapolated amplitudes and Sivers shift}
 \label{sec:extrapolated_sivers}
 
@@ -36,9 +90,11 @@ Reconstructing the amplitudes from the extrapolated parameters gives $\tilde f_1
 
 Table~\ref{tab:integrals} lists the $x$-integrals of the extrapolated amplitudes at $|\vect b_T|=3a$. Restricting the integration to $x\in[-1,0]$ or $[0,1]$ isolates the antiquark and quark contributions. Because $\tAmp^{[x]\text{Im}}_{2B}$ is odd in $x$ while $\tAmp^{[x]\text{Re}}_{2B}$ and $\tAmp^{[x]\text{Re}}_{12B}$ are even, the two ranges give equal integrals of the real amplitudes and opposite-sign integrals of the imaginary term, so the combined $[-1,1]$ integral of the imaginary term is consistent with zero. The integrals over $[-\infty,\infty]$ and $[-1,1]$ agree within errors, so the extrapolated amplitudes decay fast enough in $x$ that truncating at $|x|=1$ is negligible. The first four rows are unrenormalized, and the multiplicative renormalization cancels only in the ratio in the last row.
 
-\begin{table*}
+\begin{table}[!htbp]
 \caption{$x$-integrals of the extrapolated ($\hat\zeta\to\infty$) amplitudes at $|\vect b_T|=3a\approx0.34$~fm for four integration ranges. The first four rows are unrenormalized.}
 \label{tab:integrals}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
 \begin{ruledtabular}
 \begin{tabular}{lcccc}
 Integral & $[-\infty,\infty]$ & $[-1,1]$ & $[-1,0]$ & $[0,1]$ \\
@@ -50,9 +106,9 @@ $\int\!dx\,\tilde f_{1T}^{\perp(1)}$ & $0.302(53)$ & $0.302(53)$ & $0.151(27)$ &
 $\langle k_y\rangle_{TU}$ (GeV) & $0.217(38)$ & $0.217(38)$ & $0.387(89)$ & $0.150(26)$ \\
 \end{tabular}
 \end{ruledtabular}
-\end{table*}
+\end{table}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/extrap/ext_ReA2B.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/extrap/ext_ImA2B.pdf}\par
 \includegraphics[width=\panelw]{figures/panels/extrap/ext_f1.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/extrap/ext_f1T.pdf}
@@ -60,14 +116,14 @@ $\langle k_y\rangle_{TU}$ (GeV) & $0.217(38)$ & $0.217(38)$ & $0.387(89)$ & $0.1
 \label{fig:extrap_amps}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/extrap/ext_ky.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/extrap/ext_xky.pdf}
 \caption{Sivers shift (a) $\langle k_y\rangle_{TU}$ and (b) $x\langle k_y\rangle_{TU}$ at $\hat\zeta\to\infty$ for $|\vect b_T|=3a\approx0.34$~fm. Bands are Jackknife uncertainties propagated from the extrapolated parameters.}
 \label{fig:extrap_sivers}
 \end{figure*}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/extrap/ext3d_ky.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/extrap/ext3d_xky.pdf}
 \caption{Extrapolated Sivers shift (a) $\langle k_y\rangle_{TU}$ and (b) $x\langle k_y\rangle_{TU}$ as functions of $x\ge0$ and $|\vect b_T|$ from $0.34$ to $0.94$~fm at $\hat\zeta\to\infty$.}
@@ -83,15 +139,7 @@ We test factorization at two levels. First, we check directly on the lattice dat
 
 We then ask whether the extrapolated distributions factorize in $x$ and $|\vect b_T|$. For the extrapolated shift $\langle k_y\rangle_{TU}(x,|\vect b_T|)$ we find the pair $g(x)h(|\vect b_T|)$ that minimizes $J=\int dx\,d|\vect b_T|\,(f-gh)^2$ by iterating the self-consistent equation that follows from the stationarity conditions in $g$ and $h$ (Appendix~\ref{app:factorization_metric}), and report the relative distance $\sqrt{J/N}$, with $N=\int dx\,d|\vect b_T|\,f^2$. This is zero for exact factorization. We apply the iteration to each Jackknife sample on a discrete grid of $60$ points in $|\vect b_T|\in[0.3421,0.9403]$~fm and for four $x$-windows. Figs.~\ref{fig:fact_gh} and~\ref{fig:fact_gh_recon} show the optimal factors $g(x)$ and $h(|\vect b_T|)$ and the reconstruction $g\,h$ against the data, and Table~\ref{tab:fact_sivers} shows relative distances of $5.7$--$7.6\%$, nonzero well outside the Jackknife errors and not decreasing as the window moves away from $x=0$. The Sivers shift is therefore close to, but not exactly, factorized.
 
-Factorization in the fit ansatz would require the order $j_X$ and width $d_X$ of the Bessel-type Fourier transform to coincide for the three amplitudes. The extrapolated values are $j_{\text{re}}=2.0667(69)$, $j_{\text{im}}=0.9921(92)$, $j_{\text{reA12B}}=2.0026(40)$ and $d_{\text{re}}=0.139(12)$, $d_{\text{im}}=0.183(14)$, $d_{\text{reA12B}}=0.105(18)$. The $j$ of the imaginary amplitude differs from the other two, and the $d_X$ differ from each other by $1.6\sigma$ to $3.4\sigma$ (errors added in quadrature).
-
-Ratios at fixed $|\vect b_T|$ or fixed $x$ show the same effect directly (Figs.~\ref{fig:fact_ratio_x} and~\ref{fig:fact_ratio_bT}): under exact factorization $R_b(x)=\langle k_y\rangle_{TU}(x,|\vect b_T|)/\langle k_y\rangle_{TU}(x,|\vect b_T|_{\rm ref})$ is flat in $x$ and $R_x(|\vect b_T|)=\langle k_y\rangle_{TU}(x,|\vect b_T|)/\langle k_y\rangle_{TU}(x_{\rm ref},|\vect b_T|)$ is flat in $|\vect b_T|$, and neither is. The same non-flat pattern is present at each finite momentum, so it is a feature of the fitted amplitudes and not of the $\hat\zeta\to\infty$ extrapolation.
-
-The same distance test applied to the individual extrapolated amplitudes for $x\in[0,1]$ gives relative distances of $8$--$19\%$, larger than the $5.7\%$ for the Sivers shift in the same window. For the individual amplitudes the distances decrease as the $x$-window narrows away from $x=0$ (Appendix~\ref{app:factorization_metric}).
-
-We conclude that the extracted Sivers shift is approximately factorized, $F(x)G(|\vect b_T|)$, but not exactly, to about $5.7$--$7.6\%$ in the relative $L_2$ sense. This agrees qualitatively with Ref.~\cite{Granger:2026symb}, where an $x$-$b_T$ cross term survives a sparsity prior. The two results cannot be compared directly: that extraction constrains the TMD for $b_T\lesssim2.5$~GeV$^{-1}$ ($\approx0.49$~fm), our range $0.34$--$0.94$~fm extends well beyond it, and our individual amplitudes are unrenormalized so that only the Sivers-shift ratio is a physical quantity.
-
-\begin{table}
+\begin{table}[!htbp]
 \caption{Relative distance of the extrapolated Sivers shift from its best factorized form $F(x)G(|\vect b_T|)$ for $|\vect b_T|\in[0.3421,0.9403]$~fm.}
 \label{tab:fact_sivers}
 \begin{ruledtabular}
@@ -106,30 +154,38 @@ $[0.3,0.8]$ & $0.0620(88)$ \\
 \end{ruledtabular}
 \end{table}
 
-\begin{figure*}[!t]
+\begin{figure*}[!tp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/fact/gh_g.pdf}\hfill\includegraphics[width=\panelw]{figures/panels/fact/gh_h.pdf}
 \caption{Optimal separable factors (a) $g(x)$ and (b) $h(|\vect b_T|)$ for the four $x$-windows of Table~\ref{tab:fact_sivers}.}
 \label{fig:fact_gh}
 \end{figure*}
 
-\begin{figure}[!t]
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/fact/gh_recon.pdf}
 \caption{Reconstruction $g\,h$ (dashed) against the extrapolated Sivers shift (solid) at the smallest and largest $|\vect b_T|$, for the window $x\in[0,1]$.}
 \label{fig:fact_gh_recon}
 \end{figure}
 
-\begin{figure}
+Factorization in the fit ansatz would require the order $j_X$ and width $d_X$ of the Bessel-type Fourier transform to coincide for the three amplitudes. The extrapolated values are $j_{\text{re}}=2.0667(69)$, $j_{\text{im}}=0.9921(92)$, $j_{\text{reA12B}}=2.0026(40)$ and $d_{\text{re}}=0.139(12)$, $d_{\text{im}}=0.183(14)$, $d_{\text{reA12B}}=0.105(18)$. The $j$ of the imaginary amplitude differs from the other two, and the $d_X$ differ from each other by $1.6\sigma$ to $3.4\sigma$ (errors added in quadrature).
+
+Ratios at fixed $|\vect b_T|$ or fixed $x$ show the same effect directly (Figs.~\ref{fig:fact_ratio_x} and~\ref{fig:fact_ratio_bT}): under exact factorization $R_b(x)=\langle k_y\rangle_{TU}(x,|\vect b_T|)/\langle k_y\rangle_{TU}(x,|\vect b_T|_{\rm ref})$ is flat in $x$ and $R_x(|\vect b_T|)=\langle k_y\rangle_{TU}(x,|\vect b_T|)/\langle k_y\rangle_{TU}(x_{\rm ref},|\vect b_T|)$ is flat in $|\vect b_T|$, and neither is. The same non-flat pattern is present at each finite momentum, so it is a feature of the fitted amplitudes and not of the $\hat\zeta\to\infty$ extrapolation.
+
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/fact/ratio_x.pdf}
 \caption{$R_b(x)$ with $|\vect b_T|_{\rm ref}=0.34$~fm for four values of $|\vect b_T|$. Each curve rises from its $x\to0$ value to a peak near $x\approx0.1$ and then decays instead of staying flat.}
 \label{fig:fact_ratio_x}
 \end{figure}
 
-\begin{figure}
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=\panelw]{figures/panels/fact/ratio_bT.pdf}
 \caption{$R_x(|\vect b_T|)$ with $x_{\rm ref}=0.3$ for four values of $x$. No curve is flat: between its smallest and largest value across the fitted range the ratio changes by factors of $2.5$, $2.6$, $18$ and $120$ for $x=0.2$, $0.4$, $0.6$ and $0.8$.}
 \label{fig:fact_ratio_bT}
 \end{figure}
+
+The same distance test applied to the individual extrapolated amplitudes for $x\in[0,1]$ gives relative distances of $8$--$19\%$, larger than the $5.7\%$ for the Sivers shift in the same window. For the individual amplitudes the distances decrease as the $x$-window narrows away from $x=0$ (Appendix~\ref{app:factorization_metric}).
+
+We conclude that the extracted Sivers shift is approximately factorized, $F(x)G(|\vect b_T|)$, but not exactly, to about $5.7$--$7.6\%$ in the relative $L_2$ sense. This agrees qualitatively with Ref.~\cite{Granger:2026symb}, where an $x$-$b_T$ cross term survives a sparsity prior. The two results cannot be compared directly: that extraction constrains the TMD for $b_T\lesssim2.5$~GeV$^{-1}$ ($\approx0.49$~fm), our range $0.34$--$0.94$~fm extends well beyond it, and our individual amplitudes are unrenormalized so that only the Sivers-shift ratio is a physical quantity.
